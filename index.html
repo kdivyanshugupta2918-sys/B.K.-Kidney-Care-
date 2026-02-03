@@ -1,0 +1,2661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>B.K. Arogyam – Franchise Application</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="https://bkarogyam.com/favicon.ico">
+    <style>
+        :root {
+            --primary: #1a5d46;
+            --primary-light: #2a9d8f;
+            --secondary: #d4af37;
+            --accent: #f8b739;
+            --light: #f8f9fa;
+            --dark: #1a1a1a;
+            --gray: #6c757d;
+            --light-gray: #e9ecef;
+            --success: #28a745;
+            --shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            --shadow-heavy: 0 20px 60px rgba(0, 0, 0, 0.15);
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            --border-radius: 16px;
+            --mobile-padding: 20px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f8fff9 0%, #e8f7f1 50%, #d8f0e9 100%);
+            color: var(--dark);
+            line-height: 1.7;
+            min-height: 100vh;
+            padding: 15px;
+            position: relative;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(42, 157, 143, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(26, 93, 70, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.03) 0%, transparent 30%);
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 25px auto;
+            background: rgba(255, 255, 255, 0.97);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-heavy);
+            overflow: hidden;
+            position: relative;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(90deg, var(--primary), var(--primary-light), var(--secondary), var(--primary-light), var(--primary));
+            z-index: 10;
+        }
+
+        .container::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(42, 157, 143, 0.05) 0%, transparent 70%);
+            z-index: 0;
+        }
+
+        .premium-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            color: white;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+            z-index: 5;
+        }
+
+        .header {
+            padding: 40px var(--mobile-padding) 30px;
+            background: linear-gradient(135deg, rgba(26, 93, 70, 0.05) 0%, rgba(42, 157, 143, 0.03) 100%);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(42, 157, 143, 0.3), transparent);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .logo-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, white, #f8fff9);
+            border-radius: 18px;
+            box-shadow: 0 8px 25px rgba(26, 93, 70, 0.15);
+            padding: 12px;
+            border: 2px solid rgba(42, 157, 143, 0.2);
+            transition: var(--transition);
+        }
+
+        .logo-wrapper:hover {
+            transform: translateY(-5px) rotate(5deg);
+            box-shadow: 0 15px 35px rgba(26, 93, 70, 0.25);
+        }
+
+        .logo-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            filter: drop-shadow(0 5px 10px rgba(0,0,0,0.1));
+        }
+
+        .brand-title {
+            text-align: center;
+        }
+
+        .brand-title h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 5px;
+            letter-spacing: -0.5px;
+            line-height: 1.1;
+        }
+
+        .brand-title h1 span {
+            color: var(--secondary);
+            display: block;
+            font-size: 1.8rem;
+            margin-top: 5px;
+        }
+
+        .brand-subtitle {
+            font-size: 0.9rem;
+            color: var(--gray);
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .header-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .header-content p {
+            font-size: 1rem;
+            color: var(--gray);
+            margin: 15px 0 20px;
+            line-height: 1.7;
+            padding: 0 10px;
+        }
+
+        .stats-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 15px;
+            min-width: 120px;
+            flex: 1;
+            min-width: 140px;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary);
+            display: block;
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 6px;
+            font-weight: 600;
+        }
+
+        .form-container {
+            padding: 25px var(--mobile-padding);
+            position: relative;
+            z-index: 1;
+        }
+
+        .section {
+            margin-top: 35px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+            position: relative;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 25px;
+            flex-direction: column;
+        }
+
+        .section-icon-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            width: 100%;
+        }
+
+        .section-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.3rem;
+            box-shadow: 0 6px 15px rgba(42, 157, 143, 0.3);
+            flex-shrink: 0;
+        }
+
+        .section-title-wrapper {
+            flex: 1;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--primary);
+            line-height: 1.2;
+            margin-bottom: 5px;
+        }
+
+        .section-subtitle {
+            color: var(--gray);
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            position: relative;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--dark);
+            font-size: 0.95rem;
+            position: relative;
+        }
+
+        .required::after {
+            content: " *";
+            color: #e53e3e;
+        }
+
+        /* Enhanced Select Styling */
+        .select-wrapper {
+            position: relative;
+        }
+
+        .select-wrapper::after {
+            content: '\f078';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--primary);
+            pointer-events: none;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .form-input, .form-textarea, .form-select {
+            width: 100%;
+            padding: 16px 18px;
+            border: 2px solid var(--light-gray);
+            border-radius: 12px;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            transition: var(--transition);
+            background: rgba(255, 255, 255, 0.9);
+            color: var(--dark);
+            -webkit-appearance: none;
+            appearance: none;
+        }
+
+        .form-select {
+            cursor: pointer;
+            padding-right: 45px;
+            background-color: white;
+        }
+
+        .form-select:focus {
+            background-color: white;
+        }
+
+        .form-input:focus, .form-textarea:focus, .form-select:focus {
+            outline: none;
+            border-color: var(--primary-light);
+            box-shadow: 0 0 0 4px rgba(42, 157, 143, 0.15);
+            background: white;
+        }
+
+        .form-select:focus + .select-wrapper::after {
+            transform: translateY(-50%) rotate(180deg);
+        }
+
+        .form-textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .radio-group, .checkbox-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .radio-label, .checkbox-label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 15px;
+            background: rgba(248, 249, 250, 0.8);
+            border-radius: 10px;
+            border: 2px solid var(--light-gray);
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+            text-align: center;
+            flex-direction: column;
+            min-height: 70px;
+        }
+
+        .radio-label:hover, .checkbox-label:hover {
+            background: white;
+            border-color: var(--primary-light);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .radio-label i, .checkbox-label i {
+            color: var(--primary);
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+        }
+
+        .radio-label span, .checkbox-label span {
+            font-size: 0.9rem;
+        }
+
+        .radio-input:checked + .radio-label,
+        .checkbox-input:checked + .checkbox-label {
+            background: linear-gradient(135deg, rgba(42, 157, 143, 0.1), rgba(26, 93, 70, 0.05));
+            border-color: var(--primary);
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .radio-input, .checkbox-input {
+            display: none;
+        }
+
+        .file-upload-container {
+            margin-top: 20px;
+        }
+
+        .file-upload {
+            position: relative;
+            border: 3px dashed var(--light-gray);
+            border-radius: 12px;
+            padding: 30px 15px;
+            text-align: center;
+            background: rgba(248, 249, 250, 0.5);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .file-upload:hover {
+            border-color: var(--primary-light);
+            background: rgba(42, 157, 143, 0.05);
+            transform: translateY(-5px);
+        }
+
+        .file-upload i {
+            font-size: 2.8rem;
+            color: var(--primary-light);
+            margin-bottom: 15px;
+        }
+
+        .file-upload p {
+            font-size: 0.95rem;
+            color: var(--gray);
+            margin-bottom: 8px;
+        }
+
+        .file-upload p strong {
+            color: var(--dark);
+        }
+
+        .file-input {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .photo-preview {
+            margin-top: 25px;
+            text-align: center;
+            display: none;
+        }
+
+        .photo-preview img {
+            max-width: 100%;
+            max-height: 250px;
+            border-radius: 12px;
+            border: 4px solid white;
+            box-shadow: var(--shadow);
+        }
+
+        /* Mobile-friendly Card Layout for Both Sections */
+        .education-container-mobile,
+        .experience-container-mobile {
+            display: none;
+            margin-top: 15px;
+        }
+
+        .education-card,
+        .experience-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border: 2px solid var(--light-gray);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden; /* Added to prevent content overflow */
+        }
+
+        .education-card:hover,
+        .experience-card:hover {
+            border-color: var(--primary-light);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--light-gray);
+            flex-wrap: wrap; /* Added for better mobile wrapping */
+            gap: 10px; /* Added spacing between elements */
+        }
+
+        .card-number {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1.1rem;
+            white-space: nowrap; /* Prevent text wrapping */
+        }
+
+        .card-remove-btn {
+            background: linear-gradient(135deg, #e53e3e, #c53030);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            white-space: nowrap; /* Prevent text wrapping */
+        }
+
+        .card-remove-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 10px rgba(229, 62, 62, 0.3);
+        }
+
+        .card-form-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+
+        .card-form-group {
+            margin-bottom: 10px;
+        }
+
+        .card-form-label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--dark);
+            font-size: 0.9rem;
+        }
+
+        .card-form-select,
+        .card-form-input {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid var(--light-gray);
+            border-radius: 10px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            background: white;
+            max-width: 100%; /* Ensure it doesn't overflow */
+            box-sizing: border-box; /* Include padding in width calculation */
+        }
+
+        /* Fix for Qualification dropdown specifically */
+        .card-form-select[name*="Qualification"] {
+            max-width: 100%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        /* Fix long option text in dropdowns */
+        .card-form-select option {
+            font-size: 0.9rem;
+            padding: 8px;
+            max-width: 100%;
+            white-space: normal; /* Allow text to wrap */
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .card-form-select:focus,
+        .card-form-input:focus {
+            outline: none;
+            border-color: var(--primary-light);
+            box-shadow: 0 0 0 3px rgba(42, 157, 143, 0.15);
+        }
+
+        /* Desktop Tables (Hidden on Mobile) */
+        .education-table-container-desktop,
+        .experience-table-container-desktop {
+            display: none;
+            overflow-x: auto;
+            margin-top: 15px;
+            border-radius: 12px;
+            border: 1px solid var(--light-gray);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .education-table-desktop,
+        .experience-table-desktop {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .education-table-desktop thead,
+        .experience-table-desktop thead {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+        }
+
+        .education-table-desktop th,
+        .experience-table-desktop th {
+            padding: 16px 12px;
+            text-align: left;
+            color: white;
+            font-weight: 600;
+            font-size: 0.85rem;
+            white-space: nowrap;
+        }
+
+        .education-table-desktop tbody tr,
+        .experience-table-desktop tbody tr {
+            border-bottom: 1px solid var(--light-gray);
+            transition: var(--transition);
+        }
+
+        .education-table-desktop tbody tr:hover,
+        .experience-table-desktop tbody tr:hover {
+            background: rgba(42, 157, 143, 0.05);
+        }
+
+        .education-table-desktop td,
+        .experience-table-desktop td {
+            padding: 14px 12px;
+            background: white;
+            max-width: 300px; /* Limit column width */
+        }
+
+        /* Fix for desktop qualification dropdown */
+        .education-table-desktop select[name*="Qualification"] {
+            max-width: 100%;
+            font-size: 0.85rem;
+            padding: 10px;
+        }
+
+        .education-table-desktop select option {
+            font-size: 0.85rem;
+            padding: 8px;
+            white-space: normal;
+            word-wrap: break-word;
+            max-width: 100%;
+        }
+
+        .education-table-desktop select,
+        .education-table-desktop input,
+        .experience-table-desktop select,
+        .experience-table-desktop input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--light-gray);
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            transition: var(--transition);
+            font-size: 0.9rem;
+            background: white;
+            max-width: 100%; /* Prevent overflow */
+            box-sizing: border-box;
+        }
+
+        .education-table-desktop input:focus,
+        .education-table-desktop select:focus,
+        .experience-table-desktop input:focus,
+        .experience-table-desktop select:focus {
+            border-color: var(--primary-light);
+            outline: none;
+        }
+
+        .add-btn {
+            margin-top: 20px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 6px 15px rgba(42, 157, 143, 0.3);
+            width: 100%;
+        }
+
+        .add-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(42, 157, 143, 0.4);
+        }
+
+        .add-btn-sm {
+            padding: 12px 20px;
+            font-size: 0.85rem;
+            border-radius: 10px;
+        }
+
+        .remove-btn {
+            background: linear-gradient(135deg, #e53e3e, #c53030);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .remove-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 10px rgba(229, 62, 62, 0.3);
+        }
+
+        .note-box {
+            background: linear-gradient(135deg, rgba(248, 183, 57, 0.1), rgba(212, 175, 55, 0.05));
+            border-left: 4px solid var(--secondary);
+            padding: 20px;
+            border-radius: 0 10px 10px 0;
+            margin-top: 25px;
+        }
+
+        .note-box p {
+            color: var(--dark);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .note-box i {
+            color: var(--secondary);
+            margin-right: 8px;
+        }
+
+        .submit-section {
+            margin-top: 40px;
+            text-align: center;
+            padding: 30px var(--mobile-padding);
+            background: linear-gradient(135deg, rgba(26, 93, 70, 0.03), rgba(42, 157, 143, 0.02));
+            border-radius: var(--border-radius);
+            border: 1px solid rgba(42, 157, 143, 0.1);
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            border: none;
+            padding: 20px 30px;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            box-shadow: 0 12px 25px rgba(26, 93, 70, 0.3);
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .submit-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: 0.5s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 18px 35px rgba(26, 93, 70, 0.4);
+        }
+
+        .submit-btn:hover::before {
+            left: 100%;
+        }
+
+        .spinner {
+            display: none;
+            width: 22px;
+            height: 22px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .success-message {
+            display: none;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            padding: 40px var(--mobile-padding);
+            border-radius: var(--border-radius);
+            text-align: center;
+            margin: 30px 0;
+            box-shadow: var(--shadow-heavy);
+            animation: fadeIn 0.8s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .success-icon {
+            font-size: 4rem;
+            margin-bottom: 25px;
+            color: var(--secondary);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .success-message h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+
+        .success-message p {
+            font-size: 1rem;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 30px var(--mobile-padding);
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+            color: var(--gray);
+            background: rgba(248, 249, 250, 0.5);
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin: 20px 0;
+            align-items: center;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .contact-item i {
+            color: var(--primary);
+            font-size: 1.1rem;
+        }
+
+        .copyright {
+            font-size: 0.85rem;
+            margin-top: 20px;
+            opacity: 0.7;
+            line-height: 1.5;
+        }
+
+        .error-message {
+            color: #e53e3e;
+            font-size: 0.85rem;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .error-field {
+            border-color: #e53e3e !important;
+        }
+
+        .formsubmit-notice {
+            background: rgba(13, 110, 253, 0.1);
+            border-left: 4px solid #0d6efd;
+            padding: 18px;
+            border-radius: 0 10px 10px 0;
+            margin-top: 20px;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .formsubmit-notice i {
+            color: #0d6efd;
+            font-size: 1.3rem;
+            margin-top: 2px;
+        }
+
+        .formsubmit-notice div {
+            flex: 1;
+        }
+
+        .formsubmit-notice strong {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .formsubmit-notice p {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        /* Floating elements */
+        .floating-element {
+            position: absolute;
+            z-index: 0;
+            opacity: 0.1;
+            display: none;
+        }
+
+        .floating-element-1 {
+            top: 10%;
+            left: 5%;
+            font-size: 8rem;
+            color: var(--primary);
+        }
+
+        .floating-element-2 {
+            bottom: 10%;
+            right: 5%;
+            font-size: 6rem;
+            color: var(--secondary);
+            transform: rotate(45deg);
+        }
+
+        /* Mobile-specific optimizations */
+        .mobile-only {
+            display: block;
+        }
+
+        .desktop-only {
+            display: none;
+        }
+
+        /* Custom scrollbar for mobile */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: 10px;
+        }
+
+        /* Touch-friendly adjustments */
+        @media (hover: none) and (pointer: coarse) {
+            .radio-label:hover, .checkbox-label:hover,
+            .file-upload:hover, .add-btn:hover,
+            .submit-btn:hover {
+                transform: none;
+            }
+            
+            .submit-btn:active {
+                transform: scale(0.98);
+            }
+            
+            .form-input, .form-textarea, .form-select,
+            .card-form-input, .card-form-select, .radio-label, .checkbox-label {
+                font-size: 16px; /* Prevents iOS zoom on focus */
+            }
+        }
+
+        /* Tablet Styles (768px and above) */
+        @media (min-width: 768px) {
+            body {
+                padding: 25px;
+            }
+            
+            .container {
+                margin: 35px auto;
+            }
+            
+            .header {
+                padding: 50px 40px 35px;
+            }
+            
+            .logo-container {
+                flex-direction: row;
+                gap: 25px;
+            }
+            
+            .logo-wrapper {
+                width: 90px;
+                height: 90px;
+            }
+            
+            .brand-title {
+                text-align: left;
+            }
+            
+            .brand-title h1 {
+                font-size: 2.8rem;
+            }
+            
+            .brand-title h1 span {
+                font-size: 2.2rem;
+            }
+            
+            .brand-subtitle {
+                font-size: 1rem;
+            }
+            
+            .header-content p {
+                font-size: 1.1rem;
+                padding: 0;
+            }
+            
+            .stats-container {
+                gap: 25px;
+            }
+            
+            .stat-item {
+                min-width: 150px;
+                padding: 18px;
+            }
+            
+            .stat-number {
+                font-size: 2.2rem;
+            }
+            
+            .stat-label {
+                font-size: 0.8rem;
+            }
+            
+            .form-container {
+                padding: 35px 40px;
+            }
+            
+            .section {
+                margin-top: 45px;
+                padding-top: 35px;
+            }
+            
+            .section-header {
+                flex-direction: row;
+                align-items: center;
+                margin-bottom: 30px;
+            }
+            
+            .section-icon-container {
+                width: auto;
+            }
+            
+            .section-icon {
+                width: 55px;
+                height: 55px;
+                font-size: 1.4rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .section-subtitle {
+                font-size: 0.95rem;
+            }
+            
+            .form-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 25px;
+                margin-bottom: 30px;
+            }
+            
+            .radio-group, .checkbox-group {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 15px;
+            }
+            
+            .radio-label, .checkbox-label {
+                flex-direction: row;
+                min-height: auto;
+                padding: 15px 20px;
+                justify-content: flex-start;
+            }
+            
+            .radio-label i, .checkbox-label i {
+                margin-bottom: 0;
+                margin-right: 8px;
+            }
+            
+            .radio-label span, .checkbox-label span {
+                font-size: 1rem;
+            }
+            
+            .file-upload {
+                padding: 35px 20px;
+            }
+            
+            .file-upload i {
+                font-size: 3rem;
+            }
+            
+            .add-btn {
+                width: auto;
+                max-width: 300px;
+            }
+            
+            .add-btn-sm {
+                max-width: 250px;
+            }
+            
+            .submit-btn {
+                width: auto;
+                padding: 20px 40px;
+            }
+            
+            .contact-info {
+                flex-direction: row;
+                justify-content: center;
+                gap: 30px;
+            }
+            
+            .mobile-only {
+                display: none;
+            }
+            
+            .desktop-only {
+                display: block;
+            }
+            
+            .floating-element {
+                display: block;
+            }
+            
+            /* Desktop view for tables */
+            .education-container-mobile,
+            .experience-container-mobile {
+                display: none;
+            }
+            
+            .education-table-container-desktop,
+            .experience-table-container-desktop {
+                display: block;
+            }
+            
+            .card-form-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            /* Fix for desktop qualification dropdown */
+            .education-table-desktop select[name*="Qualification"] {
+                font-size: 0.85rem;
+                min-width: 250px;
+            }
+        }
+
+        /* Desktop Styles (992px and above) */
+        @media (min-width: 992px) {
+            body {
+                padding: 30px;
+            }
+            
+            .container {
+                margin: 40px auto;
+            }
+            
+            .header {
+                padding: 60px 50px 40px;
+            }
+            
+            .logo-wrapper {
+                width: 100px;
+                height: 100px;
+            }
+            
+            .brand-title h1 {
+                font-size: 3.2rem;
+            }
+            
+            .brand-title h1 span {
+                font-size: 2.5rem;
+            }
+            
+            .header-content p {
+                font-size: 1.15rem;
+            }
+            
+            .stats-container {
+                gap: 40px;
+            }
+            
+            .stat-item {
+                min-width: 150px;
+                padding: 20px;
+            }
+            
+            .stat-number {
+                font-size: 2.5rem;
+            }
+            
+            .form-container {
+                padding: 40px 50px;
+            }
+            
+            .section {
+                margin-top: 50px;
+                padding-top: 40px;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .form-grid {
+                gap: 30px;
+            }
+            
+            .radio-group, .checkbox-group {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            
+            .radio-label, .checkbox-label {
+                padding: 15px 25px;
+            }
+            
+            .file-upload {
+                padding: 40px 20px;
+            }
+            
+            .submit-btn {
+                padding: 22px 50px;
+                font-size: 1.2rem;
+            }
+        }
+
+        /* Large Desktop Styles (1200px and above) */
+        @media (min-width: 1200px) {
+            .container::after {
+                display: block;
+            }
+        }
+
+        /* Small Mobile Devices (480px and below) */
+        @media (max-width: 480px) {
+            .brand-title h1 {
+                font-size: 1.8rem;
+            }
+            
+            .brand-title h1 span {
+                font-size: 1.5rem;
+            }
+            
+            .stat-item {
+                min-width: 45%;
+                padding: 12px 8px;
+            }
+            
+            .stat-number {
+                font-size: 1.8rem;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+            
+            .radio-group, .checkbox-group {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .premium-badge {
+                position: relative;
+                top: auto;
+                right: auto;
+                margin-bottom: 15px;
+                display: inline-block;
+            }
+            
+            .success-icon {
+                font-size: 3.5rem;
+            }
+            
+            .success-message h2 {
+                font-size: 1.8rem;
+            }
+            
+            /* Mobile view for both sections */
+            .education-container-mobile,
+            .experience-container-mobile {
+                display: block;
+            }
+            
+            .education-table-container-desktop,
+            .experience-table-container-desktop {
+                display: none;
+            }
+            
+            /* Fix for mobile qualification dropdown */
+            .card-form-select[name*="Qualification"] {
+                font-size: 0.85rem;
+                padding: 12px;
+            }
+            
+            .card-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+            
+            .card-number {
+                font-size: 1rem;
+            }
+            
+            .card-remove-btn {
+                align-self: flex-end;
+                margin-top: -35px;
+            }
+        }
+
+        /* For screens between 481px and 767px */
+        @media (min-width: 481px) and (max-width: 767px) {
+            .education-container-mobile,
+            .experience-container-mobile {
+                display: block;
+            }
+            
+            .education-table-container-desktop,
+            .experience-table-container-desktop {
+                display: none;
+            }
+            
+            .card-form-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .education-card .card-form-group:nth-child(3),
+            .experience-card .card-form-group:last-child {
+                grid-column: 1 / -1;
+            }
+            
+            /* Fix for medium screen qualification dropdown */
+            .card-form-select[name*="Qualification"] {
+                font-size: 0.88rem;
+            }
+        }
+
+        /* Orientation adjustments */
+        @media (orientation: landscape) and (max-height: 600px) {
+            .header {
+                padding: 25px var(--mobile-padding) 20px;
+            }
+            
+            .logo-container {
+                margin-bottom: 15px;
+            }
+            
+            .header-content p {
+                margin: 10px 0 15px;
+            }
+            
+            .stats-container {
+                margin-top: 15px;
+            }
+            
+            .section {
+                margin-top: 25px;
+                padding-top: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Floating decorative elements (hidden on mobile) -->
+    <div class="floating-element floating-element-1">
+        <i class="fas fa-leaf"></i>
+    </div>
+    <div class="floating-element floating-element-2">
+        <i class="fas fa-heart"></i>
+    </div>
+
+    <div class="container">
+        <div class="">
+            <i class=""></i>
+        </div>
+
+        <!-- Header Section -->
+        <div class="header">
+            <div class="logo-container">
+                <div class="logo-wrapper">
+                    <img src="https://bkarogyam.com/favicon.ico" alt="B.K. Arogyam Logo" onerror="this.src='https://cdn-icons-png.flaticon.com/512/2917/2917995.png'">
+                </div>
+                <div class="brand-title">
+                    <div class="brand-subtitle">Franchise Opportunity</div>
+                    <h1>B.K. Kidney Care <span></span></h1>
+                </div>
+            </div>
+            
+            <div class="header-content">
+                <p>Join India's fastest-growing Ayurvedic wellness network. Bring holistic health solutions to your community with our proven franchise model, comprehensive training, and ongoing support.</p>
+                
+                <div class="stats-container">
+                    <div class="stat-item">
+                        <span class="stat-number">200+</span>
+                        <span class="stat-label">Franchises</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">15+</span>
+                        <span class="stat-label">Years Experience</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">98%</span>
+                        <span class="stat-label">Success Rate</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">24/7</span>
+                        <span class="stat-label">Support</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Form Container -->
+        <div class="form-container">
+            <!-- Success Message -->
+            <div id="successMessage" class="success-message">
+                <div class="success-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h2>Application Submitted Successfully!</h2>
+                <p style="margin-bottom: 20px;">Thank you for applying for a B.K. Arogyam franchise.</p>
+                <p>We have received your application with all attached documents. Our franchise team will review your application within <strong>5-7 business days</strong> and contact you via email and phone.</p>
+                <p style="margin-top: 20px; font-size: 0.95rem; opacity: 0.9;">
+                    <i class="fas fa-envelope"></i> Confirmation sent to: <strong>kdivyanshugupta2918@gmail.com</strong>
+                </p>
+                <button onclick="resetForm()" style="margin-top: 30px; padding: 14px 30px; background: white; color: var(--primary); border: none; border-radius: 10px; font-weight: 700; cursor: pointer; transition: var(--transition); width: 100%; max-width: 300px;">
+                    <i class="fas fa-redo"></i> Submit Another Application
+                </button>
+            </div>
+
+            <!-- Main Form -->
+            <form id="franchiseForm" method="POST" enctype="multipart/form-data" action="https://formsubmit.co/kdivyanshugupta2918@gmail.com">
+                <!-- FormSubmit Configuration -->
+                <input type="hidden" name="_subject" value="B.K. Arogyam - Premium Franchise Application">
+                <input type="hidden" name="_template" value="table">
+                <input type="hidden" name="_autoresponse" value="Thank you for applying for a B.K. Arogyam franchise. We have received your application and will review it within 5-7 business days.">
+                <input type="hidden" name="_captcha" value="false">
+                <input type="hidden" name="_next" value="#success">
+
+                <!-- Section I: Personal Information -->
+                <div class="section">
+                    <div class="section-header">
+                        <div class="section-icon-container">
+                            <div class="section-icon">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                            <div class="section-title-wrapper">
+                                <h2 class="section-title">Personal Information</h2>
+                                <p class="section-subtitle">Tell us about yourself and your proposed location</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label required">Proposed City / Area</label>
+                            <input type="text" name="Proposed City/Area" class="form-input" placeholder="Where do you want to open the franchise?" required>
+                            <div class="error-message" id="cityError">Please enter the proposed city/area</div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label required">Full Name</label>
+                            <input type="text" name="Full Name" class="form-input" placeholder="Your complete name" required>
+                            <div class="error-message" id="nameError">Please enter your full name</div>
+                        </div>
+                    </div>
+
+                    <div class="form-grid"> 
+                        <div class="form-group">
+                            <label class="form-label">Date of Birth</label>
+                            <input type="date" name="Date of Birth" class="form-input">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label required">Contact Details</label>
+                            <div style="display: grid; grid-template-columns: 1fr; gap: 15px;" class="contact-details-mobile">
+                                <div>
+                                    <input type="tel" name="Mobile Number" class="form-input" placeholder="Mobile Number" required>
+                                    <div class="error-message" id="mobileError">Please enter mobile number</div>
+                                </div>
+                                <div>
+                                    <input type="email" name="Email Address" class="form-input" placeholder="Email Address" required id="emailInput">
+                                    <div class="error-message" id="emailError">Please enter valid email</div>
+                                </div>
+                            </div>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;" class="contact-details-desktop">
+                                <div>
+                                    <input type="tel" name="Mobile Number" class="form-input" placeholder="Mobile Number" required>
+                                    <div class="error-message" id="mobileError">Please enter mobile number</div>
+                                </div>
+                                <div>
+                                    <input type="email" name="Email Address" class="form-input" placeholder="Email Address" required id="emailInput">
+                                    <div class="error-message" id="emailError">Please enter valid email</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Full Address</label>
+                        <textarea name="Full Address" class="form-textarea" rows="3" placeholder="Your complete residential address"></textarea>
+                    </div>
+
+                    <!-- Photo Upload -->
+                    <div class="form-group">
+                        <label class="form-label required">Upload Photograph</label>
+                        <div class="file-upload-container">
+                            <div class="file-upload">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <p><strong>Click to upload your photograph</strong></p>
+                                <p>Supports JPG, PNG, WEBP | Max 10MB</p>
+                                <input type="file" name="attachment" id="photo" class="file-input" accept="image/*" required>
+                            </div>
+                            <div class="photo-preview" id="photoPreview">
+                                <img id="previewImage" src="" alt="Photo Preview">
+                                <p style="margin-top: 10px; font-size: 0.9rem; color: var(--gray);" id="fileInfo"></p>
+                            </div>
+                            <div class="error-message" id="photoError">Please upload your photograph</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Education Section - Mobile View -->
+                <div class="section">
+                    <div class="section-header">
+                        <div class="section-icon-container">
+                            <div class="section-icon">
+                                <i class="fas fa-graduation-cap"></i>
+                            </div>
+                            <div class="section-title-wrapper">
+                                <h2 class="section-title">Educational Qualification</h2>
+                                <p class="section-subtitle">List your academic achievements (max 6 entries)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mobile View (cards) -->
+                    <div class="education-container-mobile" id="educationContainerMobile">
+                        <div class="education-card" data-index="0">
+                            <div class="card-header">
+                                <span class="card-number">Qualification #1</span>
+                                <button type="button" class="card-remove-btn" onclick="removeEducationCard(this)">
+                                    <i class="fas fa-trash"></i> Remove
+                                </button>
+                            </div>
+                            <div class="card-form-grid">
+                                <div class="card-form-group">
+                                    <label class="card-form-label required">Qualification</label>
+                                    <select name="Qualification[]" class="card-form-select" required>
+                                        <option value="">Select Qualification</option>
+                                       
+                                        <option value="BAMS">BAMS (Bachelor of Ayurvedic Medicine and Surgery)</option>
+                                       
+                                        <option value="BUMS">BUMS (Bachelor of Unani Medicine and Surgery)</option>
+                                       
+                                        <option value="B.Pharm">B.Pharm (Bachelor of Pharmacy)</option>
+                                        <option value="B.Sc Nursing">B.Sc Nursing</option>
+                                        <option value="M.Sc Nursing">M.Sc Nursing</option>
+                                        <option value="MD">MD (Doctor of Medicine)</option>
+                                        <option value="MS">MS (Master of Surgery)</option>
+                                        <option value="DM">DM (Doctorate of Medicine)</option>
+                                        
+                                        <option value="DNB">DNB (Diplomate of National Board)</option>
+                                        
+                                        <option value="Other Medical">Other Medical Degree</option>
+                                        
+                                    </select>
+                                </div>
+                                <div class="card-form-group">
+                                    <label class="card-form-label required">Year of Passing</label>
+                                    <input type="text" name="Year of Passing[]" class="card-form-input" placeholder="e.g. 2015" required>
+                                </div>
+                                <div class="card-form-group" style="grid-column: 1 / -1;">
+                                    <label class="card-form-label required">Institution Name</label>
+                                    <input type="text" name="Institution Name[]" class="card-form-input" placeholder="University name" required>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Desktop View (table) -->
+                    <div class="education-table-container-desktop">
+                        <table class="education-table-desktop" id="educationTableDesktop">
+                            <thead>
+                                <tr>
+                                    <th>Qualification</th>
+                                    <th>Year of Passing</th>
+                                    <th>Institution Name</th>
+                                    <th style="width: 80px;">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <select name="Qualification[]" class="form-select" required>
+                                            <option value="">Select Qualification</option>
+                                          
+                                            <option value="BAMS">BAMS (Bachelor of Ayurvedic Medicine and Surgery)</option>
+                                          
+                                            <option value="BUMS">BUMS (Bachelor of Unani Medicine and Surgery)</option>
+                                           
+                                           
+                                            <option value="B.Pharm">B.Pharm </option>
+                                            <option value="B.Sc Nursing">B.Sc Nursing</option>
+                                            <option value="M.Sc Nursing">M.Sc Nursing</option>
+                                            <option value="MD">MD (Doctor of Medicine)</option>
+                                            <option value="MS">MS (Master of Surgery)</option>
+                                            <option value="DM">DM (Doctorate of Medicine)</option>
+                                           
+                                            <option value="DNB">DNB (Diplomate of National Board)</option>
+                                           
+                                            <option value="Other Medical">Other Medical Degree</option>
+                                           
+                                    </td>
+                                    <td><input type="text" name="Year of Passing[]" placeholder="e.g. 2015" required></td>
+                                    <td><input type="text" name="Institution Name[]" placeholder="University name" required></td>
+                                    <td>
+                                        <button type="button" class="remove-btn" onclick="removeEducationRow(this)">
+                                            <i class="fas fa-trash"></i> Remove
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <button type="button" class="add-btn add-btn-sm" onclick="addEducation()" id="addEducationBtn">
+                        <i class="fas fa-plus"></i> Add More Qualification
+                    </button>
+                </div>
+
+                <!-- Professional Details -->
+                <div class="section">
+                    <div class="section-header">
+                        <div class="section-icon-container">
+                            <div class="section-icon">
+                                <i class="fas fa-briefcase"></i>
+                            </div>
+                            <div class="section-title-wrapper">
+                                <h2 class="section-title">Professional Details</h2>
+                                <p class="section-subtitle">Tell us about your current occupation</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label required">Current Occupation</label>
+                        <div class="radio-group">
+                            <input type="radio" name="Current Occupation" value="Service" class="radio-input" id="service" required>
+                            <label for="service" class="radio-label">
+                                <i class="fas fa-building"></i>
+                                <span>Service</span>
+                            </label>
+                            
+                            <input type="radio" name="Current Occupation" value="Business" class="radio-input" id="business">
+                            <label for="business" class="radio-label">
+                                <i class="fas fa-chart-line"></i>
+                                <span>Business</span>
+                            </label>
+                            
+                            <input type="radio" name="Current Occupation" value="Professional" class="radio-input" id="professional">
+                            <label for="professional" class="radio-label">
+                                <i class="fas fa-user-md"></i>
+                                <span>Professional</span>
+                            </label>
+                            
+                            <input type="radio" name="Current Occupation" value="Others" class="radio-input" id="others">
+                            <label for="others" class="radio-label">
+                                <i class="fas fa-ellipsis-h"></i>
+                                <span>Others</span>
+                            </label>
+                        </div>
+                        <div class="error-message" id="occupationError">Please select your occupation</div>
+                    </div>
+                </div>
+
+                <!-- Work Experience - Mobile View -->
+                <div class="section">
+                    <div class="section-header">
+                        <div class="section-icon-container">
+                            <div class="section-icon">
+                                <i class="fas fa-history"></i>
+                            </div>
+                            <div class="section-title-wrapper">
+                                <h2 class="section-title">Work Experience</h2>
+                                <p class="section-subtitle">List your professional experience (if any)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mobile View (cards) -->
+                    <div class="experience-container-mobile" id="experienceContainerMobile">
+                        <div class="experience-card" data-index="0">
+                            <div class="card-header">
+                                <span class="card-number">Experience #1</span>
+                                <button type="button" class="card-remove-btn" onclick="removeExperienceCard(this)">
+                                    <i class="fas fa-trash"></i> Remove
+                                </button>
+                            </div>
+                            <div class="card-form-grid">
+                                <div class="card-form-group">
+                                    <label class="card-form-label required">Field</label>
+                                    <select name="Experience Field[]" class="card-form-select" required>
+                                        <option value="">Select Field</option>
+                                        <option value="Medical">Medical/Healthcare</option>
+                                        <option value="Pharmaceutical">Pharmaceutical</option>
+                                        <option value="Hospital Management">Hospital Management</option>
+                                        <option value="Ayurveda">Ayurveda/Wellness</option>
+                                        <option value="Business Management">Business Management</option>
+                                        <option value="Sales & Marketing">Sales & Marketing</option>
+                                        <option value="Retail">Retail Management</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                                <div class="card-form-group">
+                                    <label class="card-form-label required">Experience (Years)</label>
+                                    <select name="Experience Years[]" class="card-form-select" required>
+                                        <option value="">Select Years</option>
+                                        <option value="0-1">0-1 Year</option>
+                                        <option value="1-3">1-3 Years</option>
+                                        <option value="3-5">3-5 Years</option>
+                                        <option value="5-10">5-10 Years</option>
+                                        <option value="10+">10+ Years</option>
+                                    </select>
+                                </div>
+                                <div class="card-form-group" style="grid-column: 1 / -1;">
+                                    <!-- <label class="card-form-label required">Designation</label> -->
+                                    <!-- <input type="text" name="Designation[]" class="card-form-input" placeholder="Job title" required> -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Desktop View (table) -->
+                    <div class="experience-table-container-desktop">
+                        <table class="experience-table-desktop" id="experienceTableDesktop">
+                            <thead>
+                                <tr>
+                                    <th>Field</th>
+                                    <th>Experience (Years)</th>
+                                    <!-- <th>Designation</th> -->
+                                    <th style="width: 80px;">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <select name="Experience Field[]" class="form-select" required>
+                                            <option value="">Select Field</option>
+                                            <option value="Medical">Medical/Healthcare</option>
+                                            <option value="Pharmaceutical">Pharmaceutical</option>
+                                            <option value="Hospital Management">Hospital Management</option>
+                                            <option value="Ayurveda">Ayurveda/Wellness</option>
+                                            <option value="Business Management">Business Management</option>
+                                            <option value="Sales & Marketing">Sales & Marketing</option>
+                                            <option value="Retail">Retail Management</option>
+                                            <option value="Other">Other</option>
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <select name="Experience Years[]" class="form-select" required>
+                                            <option value="">Select Years</option>
+                                            <option value="0-1">0-1 Year</option>
+                                            <option value="1-3">1-3 Years</option>
+                                            <option value="3-5">3-5 Years</option>
+                                            <option value="5-10">5-10 Years</option>
+                                            <option value="10+">10+ Years</option>
+                                        </select>
+                                    </td>
+                                    <!-- <td><input type="text" name="Designation[]" placeholder="Job title" required></td> -->
+                                    <td>
+                                        <button type="button" class="remove-btn" onclick="removeExperienceRow(this)">
+                                            <i class="fas fa-trash"></i> Remove
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <button type="button" class="add-btn add-btn-sm" onclick="addExperience()" id="addExperienceBtn">
+                        <i class="fas fa-plus"></i> Add More Experience
+                    </button>
+                </div>
+
+                <!-- Section II: Franchise Details -->
+                <div class="section">
+                    <div class="section-header">
+                        <div class="section-icon-container">
+                            <div class="section-icon">
+                                <i class="fas fa-store-alt"></i>
+                            </div>
+                            <div class="section-title-wrapper">
+                                <h2 class="section-title">Franchise Details</h2>
+                                <p class="section-subtitle">Information about your proposed franchise</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label required">Ownership Type</label>
+                            <div class="radio-group">
+                                <input type="radio" name="Ownership Type" value="Proprietorship" class="radio-input" id="proprietorship" required>
+                                <label for="proprietorship" class="radio-label">
+                                    <span>Proprietorship</span>
+                                </label>
+                                
+                                <input type="radio" name="Ownership Type" value="Partnership" class="radio-input" id="partnership">
+                                <label for="partnership" class="radio-label">
+                                    <span>Partnership</span>
+                                </label>
+                                
+                                <input type="radio" name="Ownership Type" value="LLP" class="radio-input" id="llp">
+                                <label for="llp" class="radio-label">
+                                    <span>LLP</span>
+                                </label>
+                                
+                                <input type="radio" name="Ownership Type" value="Pvt Ltd" class="radio-input" id="pvtltd">
+                                <label for="pvtltd" class="radio-label">
+                                    <span>Pvt Ltd</span>
+                                </label>
+                            </div>
+                            <div class="error-message" id="ownershipError">Please select ownership type</div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">  PAN Number</label>
+                            <input type="text" name="PAN Number" class="form-input" placeholder="Enter PAN number">
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label required">Clinic Space Available</label>
+                            <div class="select-wrapper">
+                                <select name="Clinic Space Available" class="form-select" required>
+                                    <option value="">Select clinic space</option>
+                                    <option value="400-600">400 - 600 Sq. Ft</option>
+                                    <option value="600-1000">600 - 1000 Sq. Ft</option>
+                                    <option value="1000-2000">1000 - 2000 Sq. Ft</option>
+                                    <option value="2000+">2000+ Sq. Ft</option>
+                                </select>
+                            </div>
+                            <div class="error-message" id="spaceError">Please select clinic space availability</div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label required">Investment Capacity</label>
+                            <div class="select-wrapper">
+                                <select name="Investment Capacity" class="form-select" required>
+                                    <option value="">Select investment range</option>
+                                    <option value="3-5">₹3,00,000 – ₹5,00,000</option>
+                                    <option value="5-10">₹5,00,000 – ₹10,00,000</option>
+                                    <option value="10-15">₹10,00,000 – ₹15,00,000</option>
+                                    <option value="20+">₹20,00,000+</option>
+                                </select>
+                            </div>
+                            <div class="error-message" id="investmentError">Please select investment capacity</div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label required">Why are you interested in B.K. Arogyam Franchise?</label>
+                        <textarea name="Why interested in B.K. Arogyam" class="form-textarea" rows="4" placeholder="Please explain your motivation, alignment with our values, and why you would be a good franchise partner..." required></textarea>
+                        <div class="error-message" id="whyError">Please explain your interest in B.K. Arogyam</div>
+                    </div>
+                </div>
+
+                <!-- Declaration -->
+                <div class="section">
+                    <div class="section-header">
+                        <div class="section-icon-container">
+                            <div class="section-icon">
+                                <i class="fas fa-file-signature"></i>
+                            </div>
+                            <div class="section-title-wrapper">
+                                <h2 class="section-title">Declaration</h2>
+                                <p class="section-subtitle">Confirm the accuracy of your information</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="note-box">
+                        <p><i class="fas fa-exclamation-circle"></i> <strong>Important:</strong> I hereby declare that the information provided above is true and correct to the best of my knowledge. Submission of this application does not guarantee franchise approval. All information will be kept confidential and used solely for franchise evaluation purposes.</p>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label required">Applicant Name (for declaration)</label>
+                            <input type="text" name="Declaration Applicant Name" class="form-input" placeholder="Enter full name" required>
+                            <div class="error-message" id="applicantNameError">Please enter applicant name</div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label required">Date</label>
+                            <input type="date" name="Declaration Date" class="form-input" required>
+                            <div class="error-message" id="dateError">Please select date</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FormSubmit Notice -->
+                <div class="formsubmit-notice">
+                    <i class="fas fa-paper-plane"></i>
+                    <div>
+                        <strong>FormSubmit.co Connected</strong>
+                        <p>This form will send all data including your photograph to <strong>kdivyanshugupta2918@gmail.com</strong></p>
+                    </div>
+                </div>
+
+                <!-- Submit Section -->
+                <div class="submit-section">
+                    <button type="submit" class="submit-btn" id="submitBtn">
+                        <i class="fas fa-paper-plane"></i>
+                        <span id="submitText">Submit Application</span>
+                        <div class="spinner" id="loadingSpinner"></div>
+                    </button>
+                    <p style="margin-top: 20px; color: var(--gray); font-size: 0.9rem;">
+                        <i class="fas fa-shield-alt"></i> Your information is secure and will not be shared with third parties
+                    </p>
+                </div>
+            </form>
+
+            <!-- Footer -->
+            <div class="footer">
+                <div class="footer-logo">B.K. AROGYAM</div>
+                <p style="max-width: 600px; margin: 0 auto 20px; font-size: 0.95rem;">Bringing authentic Ayurvedic wellness to communities across India through trusted franchise partnerships.</p>
+                
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>kdivyanshugupta2918@gmail.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-globe"></i>
+                        <span>bkarogyam.com</span>
+                    </div>
+                </div>
+                
+                <div class="copyright">
+                    <p>&copy; 2023 B.K. Arogyam Wellness. All rights reserved. | Premium Franchise Application Form</p>
+                    <p style="margin-top: 8px; font-size: 0.8rem;">Powered by FormSubmit.co | Designed for Excellence</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('franchiseForm');
+            const successMessage = document.getElementById('successMessage');
+            const submitBtn = document.getElementById('submitBtn');
+            const submitText = document.getElementById('submitText');
+            const loadingSpinner = document.getElementById('loadingSpinner');
+            const photoInput = document.getElementById('photo');
+            const photoPreview = document.getElementById('photoPreview');
+            const previewImage = document.getElementById('previewImage');
+            const fileInfo = document.getElementById('fileInfo');
+            const addEducationBtn = document.getElementById('addEducationBtn');
+            const addExperienceBtn = document.getElementById('addExperienceBtn');
+            const educationContainerMobile = document.getElementById('educationContainerMobile');
+            const experienceContainerMobile = document.getElementById('experienceContainerMobile');
+            const educationTableDesktop = document.getElementById('educationTableDesktop');
+            const experienceTableDesktop = document.getElementById('experienceTableDesktop');
+            
+            let educationRowCount = 1;
+            let experienceRowCount = 1;
+            
+            // Show/hide contact details layouts based on screen size
+            function adjustContactLayout() {
+                const mobileContact = document.querySelector('.contact-details-mobile');
+                const desktopContact = document.querySelector('.contact-details-desktop');
+                
+                if (window.innerWidth < 768) {
+                    if (mobileContact) mobileContact.style.display = 'grid';
+                    if (desktopContact) desktopContact.style.display = 'none';
+                } else {
+                    if (mobileContact) mobileContact.style.display = 'none';
+                    if (desktopContact) desktopContact.style.display = 'grid';
+                }
+            }
+            
+            // Initialize form with animations
+            const sections = document.querySelectorAll('.section');
+            sections.forEach((section, index) => {
+                section.style.opacity = '0';
+                section.style.transform = 'translateY(20px)';
+                
+                setTimeout(() => {
+                    section.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                    section.style.opacity = '1';
+                    section.style.transform = 'translateY(0)';
+                }, index * 150);
+            });
+            
+            // Add education row/card
+            window.addEducation = function() {
+                if (educationRowCount >= 6) {
+                    alert('Maximum 6 educational qualifications allowed');
+                    addEducationBtn.disabled = true;
+                    addEducationBtn.style.opacity = '0.6';
+                    addEducationBtn.style.cursor = 'not-allowed';
+                    return;
+                }
+                
+                educationRowCount++;
+                
+                // Check screen size to determine which view to update
+                if (window.innerWidth < 768 || (window.innerWidth >= 481 && window.innerWidth <= 767)) {
+                    // Mobile view
+                    const newCard = document.createElement('div');
+                    newCard.className = 'education-card';
+                    newCard.setAttribute('data-index', educationRowCount - 1);
+                    newCard.innerHTML = `
+                        <div class="card-header">
+                            <span class="card-number">Qualification #${educationRowCount}</span>
+                            <button type="button" class="card-remove-btn" onclick="removeEducationCard(this)">
+                                <i class="fas fa-trash"></i> Remove
+                            </button>
+                        </div>
+                        <div class="card-form-grid">
+                            <div class="card-form-group">
+                                <label class="card-form-label required">Qualification</label>
+                                <select name="Qualification[]" class="card-form-select" required>
+                                    <option value="">Select Qualification</option>
+                                    <option value="MBBS">MBBS (Bachelor of Medicine, Bachelor of Surgery)</option>
+                                    <option value="BAMS">BAMS (Bachelor of Ayurvedic Medicine and Surgery)</option>
+                                    <option value="BHMS">BHMS (Bachelor of Homeopathic Medicine and Surgery)</option>
+                                    <option value="BUMS">BUMS (Bachelor of Unani Medicine and Surgery)</option>
+                                    <option value="BDS">BDS (Bachelor of Dental Surgery)</option>
+                                    <option value="BPT">BPT (Bachelor of Physiotherapy)</option>
+                                    <option value="B.Pharm">B.Pharm (Bachelor of Pharmacy)</option>
+                                    <option value="B.Sc Nursing">B.Sc Nursing</option>
+                                    <option value="M.Sc Nursing">M.Sc Nursing</option>
+                                    <option value="MD">MD (Doctor of Medicine)</option>
+                                    <option value="MS">MS (Master of Surgery)</option>
+                                    <option value="DM">DM (Doctorate of Medicine)</option>
+                                    <option value="M.Ch">M.Ch (Master of Chirurgiae)</option>
+                                    <option value="DNB">DNB (Diplomate of National Board)</option>
+                                    <option value="Ph.D">Ph.D (Doctor of Philosophy)</option>
+                                    <option value="MBA Healthcare">MBA Healthcare Management</option>
+                                    <option value="Other Medical">Other Medical Degree</option>
+                                    <option value="Non-Medical">Non-Medical Degree</option>
+                                </select>
+                            </div>
+                            <div class="card-form-group">
+                                <label class="card-form-label required">Year of Passing</label>
+                                <input type="text" name="Year of Passing[]" class="card-form-input" placeholder="e.g. 2015" required>
+                            </div>
+                            <div class="card-form-group" style="grid-column: 1 / -1;">
+                                <label class="card-form-label required">Institution Name</label>
+                                <input type="text" name="Institution Name[]" class="card-form-input" placeholder="University name" required>
+                            </div>
+                        </div>
+                    `;
+                    
+                    educationContainerMobile.appendChild(newCard);
+                    
+                    // Animate new card
+                    newCard.style.opacity = '0';
+                    newCard.style.transform = 'translateY(20px)';
+                    setTimeout(() => {
+                        newCard.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+                        newCard.style.opacity = '1';
+                        newCard.style.transform = 'translateY(0)';
+                        
+                        // Scroll to new card
+                        newCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    }, 10);
+                    
+                } else {
+                    // Desktop view
+                    const table = educationTableDesktop.getElementsByTagName('tbody')[0];
+                    const row = table.insertRow(-1);
+                    row.innerHTML = `
+                        <td>
+                            <select name="Qualification[]" class="form-select" required>
+                                <option value="">Select Qualification</option>
+                                <option value="MBBS">MBBS (Bachelor of Medicine, Bachelor of Surgery)</option>
+                                <option value="BAMS">BAMS (Bachelor of Ayurvedic Medicine and Surgery)</option>
+                                <option value="BHMS">BHMS (Bachelor of Homeopathic Medicine and Surgery)</option>
+                                <option value="BUMS">BUMS (Bachelor of Unani Medicine and Surgery)</option>
+                                <option value="BDS">BDS (Bachelor of Dental Surgery)</option>
+                                <option value="BPT">BPT (Bachelor of Physiotherapy)</option>
+                                <option value="B.Pharm">B.Pharm (Bachelor of Pharmacy)</option>
+                                <option value="B.Sc Nursing">B.Sc Nursing</option>
+                                <option value="M.Sc Nursing">M.Sc Nursing</option>
+                                <option value="MD">MD (Doctor of Medicine)</option>
+                                <option value="MS">MS (Master of Surgery)</option>
+                                <option value="DM">DM (Doctorate of Medicine)</option>
+                                <option value="M.Ch">M.Ch (Master of Chirurgiae)</option>
+                                <option value="DNB">DNB (Diplomate of National Board)</option>
+                                <option value="Ph.D">Ph.D (Doctor of Philosophy)</option>
+                                <option value="MBA Healthcare">MBA Healthcare Management</option>
+                                <option value="Other Medical">Other Medical Degree</option>
+                                <option value="Non-Medical">Non-Medical Degree</option>
+                            </select>
+                        </td>
+                        <td><input type="text" name="Year of Passing[]" placeholder="e.g. 2015" required></td>
+                        <td><input type="text" name="Institution Name[]" placeholder="University name" required></td>
+                        <td>
+                            <button type="button" class="remove-btn" onclick="removeEducationRow(this)">
+                                <i class="fas fa-trash"></i> Remove
+                            </button>
+                        </td>
+                    `;
+                    
+                    // Animate new row
+                    row.style.opacity = '0';
+                    setTimeout(() => {
+                        row.style.transition = 'opacity 0.3s ease';
+                        row.style.opacity = '1';
+                    }, 10);
+                }
+                
+                // Update button if max reached
+                if (educationRowCount >= 6) {
+                    addEducationBtn.disabled = true;
+                    addEducationBtn.style.opacity = '0.6';
+                    addEducationBtn.style.cursor = 'not-allowed';
+                }
+            };
+            
+            // Remove education row (desktop)
+            window.removeEducationRow = function(button) {
+                const row = button.closest('tr');
+                row.style.transition = 'opacity 0.3s ease';
+                row.style.opacity = '0';
+                
+                setTimeout(() => {
+                    row.remove();
+                    educationRowCount--;
+                    
+                    // Re-enable add button if under limit
+                    if (educationRowCount < 6) {
+                        addEducationBtn.disabled = false;
+                        addEducationBtn.style.opacity = '1';
+                        addEducationBtn.style.cursor = 'pointer';
+                    }
+                }, 300);
+            };
+            
+            // Remove education card (mobile)
+            window.removeEducationCard = function(button) {
+                const card = button.closest('.education-card');
+                card.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(-20px)';
+                
+                setTimeout(() => {
+                    card.remove();
+                    educationRowCount--;
+                    
+                    // Update numbers for remaining cards
+                    const cards = educationContainerMobile.querySelectorAll('.education-card');
+                    cards.forEach((card, index) => {
+                        const numberSpan = card.querySelector('.card-number');
+                        if (numberSpan) {
+                            numberSpan.textContent = `Qualification #${index + 1}`;
+                        }
+                    });
+                    
+                    // Re-enable add button if under limit
+                    if (educationRowCount < 6) {
+                        addEducationBtn.disabled = false;
+                        addEducationBtn.style.opacity = '1';
+                        addEducationBtn.style.cursor = 'pointer';
+                    }
+                }, 300);
+            };
+            
+            // Add experience row/card
+            window.addExperience = function() {
+                experienceRowCount++;
+                
+                // Check screen size to determine which view to update
+                if (window.innerWidth < 768 || (window.innerWidth >= 481 && window.innerWidth <= 767)) {
+                    // Mobile view
+                    const newCard = document.createElement('div');
+                    newCard.className = 'experience-card';
+                    newCard.setAttribute('data-index', experienceRowCount - 1);
+                    newCard.innerHTML = `
+                        <div class="card-header">
+                            <span class="card-number">Experience #${experienceRowCount}</span>
+                            <button type="button" class="card-remove-btn" onclick="removeExperienceCard(this)">
+                                <i class="fas fa-trash"></i> Remove
+                            </button>
+                        </div>
+                        <div class="card-form-grid">
+                            <div class="card-form-group">
+                                <label class="card-form-label required">Field</label>
+                                <select name="Experience Field[]" class="card-form-select" required>
+                                    <option value="">Select Field</option>
+                                    <option value="Medical">Medical/Healthcare</option>
+                                    <option value="Pharmaceutical">Pharmaceutical</option>
+                                    <option value="Hospital Management">Hospital Management</option>
+                                    <option value="Ayurveda">Ayurveda/Wellness</option>
+                                    <option value="Business Management">Business Management</option>
+                                    <option value="Sales & Marketing">Sales & Marketing</option>
+                                    <option value="Retail">Retail Management</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                            <div class="card-form-group">
+                                <label class="card-form-label required">Experience (Years)</label>
+                                <select name="Experience Years[]" class="card-form-select" required>
+                                    <option value="">Select Years</option>
+                                    <option value="0-1">0-1 Year</option>
+                                    <option value="1-3">1-3 Years</option>
+                                    <option value="3-5">3-5 Years</option>
+                                    <option value="5-10">5-10 Years</option>
+                                    <option value="10+">10+ Years</option>
+                                </select>
+                            </div>
+                            <div class="card-form-group" style="grid-column: 1 / -1;">
+                                <label class="card-form-label required">Designation</label>
+                                <input type="text" name="Designation[]" class="card-form-input" placeholder="Job title" required>
+                            </div>
+                        </div>
+                    `;
+                    
+                    experienceContainerMobile.appendChild(newCard);
+                    
+                    // Animate new card
+                    newCard.style.opacity = '0';
+                    newCard.style.transform = 'translateY(20px)';
+                    setTimeout(() => {
+                        newCard.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+                        newCard.style.opacity = '1';
+                        newCard.style.transform = 'translateY(0)';
+                        
+                        // Scroll to new card
+                        newCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    }, 10);
+                    
+                } else {
+                    // Desktop view
+                    const table = experienceTableDesktop.getElementsByTagName('tbody')[0];
+                    const row = table.insertRow(-1);
+                    row.innerHTML = `
+                        <td>
+                            <select name="Experience Field[]" class="form-select" required>
+                                <option value="">Select Field</option>
+                                <option value="Medical">Medical/Healthcare</option>
+                                <option value="Pharmaceutical">Pharmaceutical</option>
+                                <option value="Hospital Management">Hospital Management</option>
+                                <option value="Ayurveda">Ayurveda/Wellness</option>
+                                <option value="Business Management">Business Management</option>
+                                <option value="Sales & Marketing">Sales & Marketing</option>
+                                <option value="Retail">Retail Management</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </td>
+                        <td>
+                            <select name="Experience Years[]" class="form-select" required>
+                                <option value="">Select Years</option>
+                                <option value="0-1">0-1 Year</option>
+                                <option value="1-3">1-3 Years</option>
+                                <option value="3-5">3-5 Years</option>
+                                <option value="5-10">5-10 Years</option>
+                                <option value="10+">10+ Years</option>
+                            </select>
+                        </td>
+                        <td><input type="text" name="Designation[]" placeholder="Job title" required></td>
+                        <td>
+                            <button type="button" class="remove-btn" onclick="removeExperienceRow(this)">
+                                <i class="fas fa-trash"></i> Remove
+                            </button>
+                        </td>
+                    `;
+                    
+                    // Animate new row
+                    row.style.opacity = '0';
+                    setTimeout(() => {
+                        row.style.transition = 'opacity 0.3s ease';
+                        row.style.opacity = '1';
+                    }, 10);
+                }
+            };
+            
+            // Remove experience row (desktop)
+            window.removeExperienceRow = function(button) {
+                const row = button.closest('tr');
+                row.style.transition = 'opacity 0.3s ease';
+                row.style.opacity = '0';
+                
+                setTimeout(() => {
+                    row.remove();
+                    experienceRowCount--;
+                }, 300);
+            };
+            
+            // Remove experience card (mobile)
+            window.removeExperienceCard = function(button) {
+                const card = button.closest('.experience-card');
+                card.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(-20px)';
+                
+                setTimeout(() => {
+                    card.remove();
+                    experienceRowCount--;
+                    
+                    // Update numbers for remaining cards
+                    const cards = experienceContainerMobile.querySelectorAll('.experience-card');
+                    cards.forEach((card, index) => {
+                        const numberSpan = card.querySelector('.card-number');
+                        if (numberSpan) {
+                            numberSpan.textContent = `Experience #${index + 1}`;
+                        }
+                    });
+                }, 300);
+            };
+            
+            // Photo upload preview
+            photoInput.addEventListener('change', function() {
+                if (this.files.length > 0) {
+                    const file = this.files[0];
+                    
+                    // Validate file type
+                    if (!file.type.match('image.*')) {
+                        alert('Please upload an image file (JPG, PNG, etc.)');
+                        this.value = '';
+                        photoPreview.style.display = 'none';
+                        return;
+                    }
+                    
+                    // Validate file size (max 10MB)
+                    if (file.size > 10 * 1024 * 1024) {
+                        alert('File size should be less than 10MB');
+                        this.value = '';
+                        photoPreview.style.display = 'none';
+                        return;
+                    }
+                    
+                    // Show preview
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        previewImage.src = e.target.result;
+                        photoPreview.style.display = 'block';
+                        
+                        // File info
+                        const fileSize = (file.size / (1024*1024)).toFixed(2);
+                        fileInfo.innerHTML = `File: ${file.name} | Size: ${fileSize} MB`;
+                        
+                        // Animate preview
+                        previewImage.style.opacity = '0';
+                        setTimeout(() => {
+                            previewImage.style.transition = 'opacity 0.3s ease';
+                            previewImage.style.opacity = '1';
+                        }, 10);
+                        
+                        // Scroll to preview on mobile
+                        if (window.innerWidth < 768) {
+                            photoPreview.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                        }
+                    };
+                    reader.readAsDataURL(file);
+                } else {
+                    photoPreview.style.display = 'none';
+                }
+            });
+            
+            // Form validation
+            function validateForm() {
+                let isValid = true;
+                
+                // Reset errors
+                document.querySelectorAll('.error-message').forEach(el => el.style.display = 'none');
+                document.querySelectorAll('.error-field').forEach(el => el.classList.remove('error-field'));
+                
+                // Check required fields
+                const requiredFields = form.querySelectorAll('[required]');
+                requiredFields.forEach(field => {
+                    if (!field.value.trim()) {
+                        isValid = false;
+                        field.classList.add('error-field');
+                        
+                        // Show error message
+                        const fieldName = field.name;
+                        const errorElement = document.getElementById(`${fieldName}Error`);
+                        if (errorElement) {
+                            errorElement.style.display = 'block';
+                        }
+                    }
+                });
+                
+                // Check radio buttons
+                const occupationChecked = document.querySelector('input[name="Current Occupation"]:checked');
+                if (!occupationChecked) {
+                    isValid = false;
+                    document.getElementById('occupationError').style.display = 'block';
+                }
+                
+                const ownershipChecked = document.querySelector('input[name="Ownership Type"]:checked');
+                if (!ownershipChecked) {
+                    isValid = false;
+                    document.getElementById('ownershipError').style.display = 'block';
+                }
+                
+                // Check photo upload
+                if (!photoInput.files || photoInput.files.length === 0) {
+                    isValid = false;
+                    photoInput.classList.add('error-field');
+                    document.getElementById('photoError').style.display = 'block';
+                    
+                    // Scroll to photo upload on mobile
+                    if (window.innerWidth < 768) {
+                        photoInput.closest('.form-group').scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }
+                }
+                
+                return isValid;
+            }
+            
+            // Form submission
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                if (!validateForm()) {
+                    alert('Please fill in all required fields marked with *.');
+                    return;
+                }
+                
+                // Show loading state
+                submitText.style.display = 'none';
+                loadingSpinner.style.display = 'block';
+                submitBtn.disabled = true;
+                
+                // Simulate processing
+                setTimeout(() => {
+                    // Direct form submission to FormSubmit.co
+                    form.submit();
+                    
+                    // Show success message
+                    successMessage.style.display = 'block';
+                    form.style.display = 'none';
+                    
+                    // Reset button
+                    submitText.style.display = 'inline';
+                    loadingSpinner.style.display = 'none';
+                    submitBtn.disabled = false;
+                    
+                    // Scroll to top
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }, 1500);
+            });
+            
+            // Reset form function
+            window.resetForm = function() {
+                form.reset();
+                successMessage.style.display = 'none';
+                form.style.display = 'block';
+                photoPreview.style.display = 'none';
+                
+                // Reset row counts and buttons
+                educationRowCount = 1;
+                experienceRowCount = 1;
+                
+                addEducationBtn.disabled = false;
+                addEducationBtn.style.opacity = '1';
+                addEducationBtn.style.cursor = 'pointer';
+                
+                // Reset both sections
+                // Education Mobile
+                const educationCards = educationContainerMobile.querySelectorAll('.education-card');
+                educationCards.forEach((card, index) => {
+                    if (index > 0) card.remove();
+                });
+                
+                // Education Desktop
+                const educationTable = educationTableDesktop.getElementsByTagName('tbody')[0];
+                while (educationTable.rows.length > 1) {
+                    educationTable.deleteRow(1);
+                }
+                
+                // Experience Mobile
+                const experienceCards = experienceContainerMobile.querySelectorAll('.experience-card');
+                experienceCards.forEach((card, index) => {
+                    if (index > 0) card.remove();
+                });
+                
+                // Experience Desktop
+                const experienceTable = experienceTableDesktop.getElementsByTagName('tbody')[0];
+                while (experienceTable.rows.length > 1) {
+                    experienceTable.deleteRow(1);
+                }
+                
+                // Update card numbers
+                // Education
+                const remainingEducationCards = educationContainerMobile.querySelectorAll('.education-card');
+                if (remainingEducationCards[0]) {
+                    const numberSpan = remainingEducationCards[0].querySelector('.card-number');
+                    if (numberSpan) {
+                        numberSpan.textContent = `Qualification #1`;
+                    }
+                }
+                
+                // Experience
+                const remainingExperienceCards = experienceContainerMobile.querySelectorAll('.experience-card');
+                if (remainingExperienceCards[0]) {
+                    const numberSpan = remainingExperienceCards[0].querySelector('.card-number');
+                    if (numberSpan) {
+                        numberSpan.textContent = `Experience #1`;
+                    }
+                }
+                
+                // Reset errors
+                document.querySelectorAll('.error-message').forEach(el => el.style.display = 'none');
+                document.querySelectorAll('.error-field').forEach(el => el.classList.remove('error-field'));
+                
+                // Scroll to top
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            };
+            
+            // Real-time validation
+            const inputs = form.querySelectorAll('input, textarea, select');
+            inputs.forEach(input => {
+                input.addEventListener('blur', function() {
+                    if (this.hasAttribute('required') && !this.value.trim()) {
+                        this.classList.add('error-field');
+                    } else {
+                        this.classList.remove('error-field');
+                    }
+                });
+                
+                input.addEventListener('input', function() {
+                    if (this.value.trim()) {
+                        this.classList.remove('error-field');
+                    }
+                });
+            });
+            
+            // Add floating animation to stats
+            const statItems = document.querySelectorAll('.stat-item');
+            statItems.forEach((item, index) => {
+                item.style.transform = 'translateY(15px)';
+                item.style.opacity = '0';
+                
+                setTimeout(() => {
+                    item.style.transition = 'transform 0.5s ease, opacity 0.5s ease';
+                    item.style.transform = 'translateY(0)';
+                    item.style.opacity = '1';
+                }, 400 + (index * 150));
+            });
+            
+            // Adjust layout on load and resize
+            adjustContactLayout();
+            window.addEventListener('resize', adjustContactLayout);
+            
+            // Handle virtual keyboard on mobile
+            if ('visualViewport' in window) {
+                const visualViewport = window.visualViewport;
+                visualViewport.addEventListener('resize', function() {
+                    if (visualViewport.height < window.innerHeight) {
+                        // Keyboard is open
+                        document.activeElement.scrollIntoView({ block: 'center', behavior: 'smooth' });
+                    }
+                });
+            }
+            
+            // Prevent zoom on input focus in iOS
+            document.addEventListener('touchstart', function() {}, {passive: true});
+            
+            // Initialize select dropdowns with arrows
+            document.querySelectorAll('.form-select').forEach(select => {
+                if (!select.parentElement.classList.contains('select-wrapper')) {
+                    const wrapper = document.createElement('div');
+                    wrapper.className = 'select-wrapper';
+                    select.parentNode.insertBefore(wrapper, select);
+                    wrapper.appendChild(select);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
